@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 
 type SnsLink = {
   href: string;
@@ -20,6 +21,11 @@ export const SNS_LINKS: SnsLink[] = [
         className="p-0.5"
       />
     ),
+  },
+  {
+    href: "https://www.instagram.com/winc2027/",
+    label: "公式Instagram",
+    renderIcon: (size) => <Instagram size={size} />,
   },
 ];
 
