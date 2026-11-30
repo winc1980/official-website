@@ -4,18 +4,21 @@ import { ArrowRight, ChevronDown, TriangleAlert } from "lucide-react";
 import PageHeader from "@/components/page-header";
 import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 import { LINE_LINK } from "@/components/sns-links";
+import { Constitution } from "@/components/join/Constitution";
+import { AutumnDiscountCard } from "@/components/join/AutumnDiscountCard";
+import { ADMISSION_FEE, AUTUMN_ADMISSION_FEE } from "@/lib/admission-fee";
+// 会則の原本は fetch 側の revalidate で定期的に再取得される（ISR）
+import { CONSTITUTION_SOURCE_URL, getConstitution } from "@/lib/constitution";
 
 export const metadata: Metadata = {
   title: "入会案内",
   description:
-    "早稲田大学公認ITサークルWINCの入会案内です。体験の申し込み方法、会則、年会費の振込先、入会申込書の提出方法をご案内します。",
+    "早稲田大学公認ITサークルWINCの入会案内です。体験の申し込み方法、会則、入会費の振込先、入会申込書の提出方法をご案内します。",
   alternates: {
     canonical: "/join",
   },
 };
 
-const RULES_PDF_URL =
-  "https://drive.google.com/file/d/1dlff6pIei06CNiRyBMBkqpD2rYV5up0S/preview";
 const APPLICATION_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScfK6bjzBVz98HpJs3a-ngNvFGEbu0zcbPLj8OPn-tq75Uyfw/viewform?usp=header";
 
@@ -41,6 +44,14 @@ const FAQS = [
   {
     q: "新歓に参加しなくても、体験、入会はできますか？",
     a: "できます。公式LINEまたはお問い合わせから随時受け付けています。",
+  },
+  {
+    q: "入会費のほかに、年会費は必要ですか？",
+    a: "入会した年度の年会費は、入会費に含まれます（会則第二十八条第2項）。翌年度からは年会費をお支払いいただきます。",
+  },
+  {
+    q: "入会する時期によって入会費は変わりますか？",
+    a: `10月1日から翌年3月31日までの間に入会する方の入会費は、通常の半額の${AUTUMN_ADMISSION_FEE.toLocaleString("ja-JP")}円です（会則第二十七条第3項）。`,
   },
   {
     q: "会費はどのようなことに使われますか？",
@@ -97,7 +108,8 @@ function Block({
 
 const textLink = "underline underline-offset-4 hover:text-secondary transition-colors";
 
-export default function Join() {
+export default async function Join() {
+  const constitution = await getConstitution();
   return (
     <main className="flex flex-col items-center">
       <PageHeader
@@ -155,15 +167,17 @@ export default function Join() {
                   会則を確認する
                   <ChevronDown className="transition-transform group-open:rotate-180" />
                 </summary>
-                <div className="border-t-2 border-foreground">
-                  <iframe
-                    src={RULES_PDF_URL}
-                    title="WINC会則"
-                    className="w-full h-[500px] lg:h-[700px]"
-                    allow="autoplay"
-                  />
+                <div className="border-t-2 border-foreground max-h-[700px] overflow-y-auto">
+                  <Constitution doc={constitution} />
                 </div>
               </details>
+              <p className="text-sm opacity-70">
+                会則の原本は
+                <Link href={CONSTITUTION_SOURCE_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
+                  GitHub
+                </Link>
+                で管理しています。
+              </p>
             </Block>
 
             <Block id="account" titleEn="step" num="02" title="振込先の確認">
@@ -183,11 +197,16 @@ export default function Join() {
 
             <Block id="payment" titleEn="step" num="03" title="振り込み">
               <dl className="flex items-baseline gap-6 border-y border-foreground/10 py-4 px-4">
-                <dt className="font-bold">年会費</dt>
+                <dt className="font-bold">入会費</dt>
                 <dd className="text-3xl font-light font-mono">
-                  5,000<span className="text-base ml-1">円</span>
+                  {ADMISSION_FEE.toLocaleString("ja-JP")}
+                  <span className="text-base ml-1">円</span>
                 </dd>
               </dl>
+              <AutumnDiscountCard />
+              <p className="text-sm leading-7">
+                入会した年度の年会費は、入会費に含まれます。
+              </p>
               <div role="alert" className="flex gap-3 border-l-4 border-destructive bg-destructive/5 p-4 text-sm leading-7">
                 <TriangleAlert className="shrink-0 text-destructive mt-1" size={20} />
                 <div>
