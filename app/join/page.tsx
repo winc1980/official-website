@@ -6,7 +6,7 @@ import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 import { LINE_LINK } from "@/components/sns-links";
 import { Constitution } from "@/components/join/Constitution";
 import { AutumnDiscountCard } from "@/components/join/AutumnDiscountCard";
-import { ADMISSION_FEE, AUTUMN_ADMISSION_FEE } from "@/lib/admission-fee";
+import { ADMISSION_FEE } from "@/lib/admission-fee";
 // 会則の原本は fetch 側の revalidate で定期的に再取得される（ISR）
 import { CONSTITUTION_SOURCE_URL, getConstitution } from "@/lib/constitution";
 
@@ -48,10 +48,6 @@ const FAQS = [
   {
     q: "入会費のほかに、年会費は必要ですか？",
     a: "入会した年度の年会費は、入会費に含まれます（会則第二十八条第2項）。翌年度からは年会費をお支払いいただきます。",
-  },
-  {
-    q: "入会する時期によって入会費は変わりますか？",
-    a: `10月1日から翌年3月31日までの間に入会する方の入会費は、通常の半額の${AUTUMN_ADMISSION_FEE.toLocaleString("ja-JP")}円です（会則第二十七条第3項）。`,
   },
   {
     q: "会費はどのようなことに使われますか？",
