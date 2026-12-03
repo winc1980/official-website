@@ -80,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className="overscroll-x-none overflow-x-hidden bg-background -z-10 relative"
+      className="overscroll-x-none overflow-x-hidden bg-background relative"
     >
       <body
         suppressHydrationWarning
