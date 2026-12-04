@@ -4,7 +4,7 @@ import SectionHeading from "./section-heading";
 // ロゴに表記されている名称の読みで五十音順に並べる。
 const sponsors = [
   {
-    src: "/affiliates/ktc.png",
+    src: "/affiliates/ctc.png",
     alt: "キャリアチケットカフェ",
     href: "https://cafe.careerticket.jp/",
     width: 2048,
