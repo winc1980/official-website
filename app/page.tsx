@@ -3,7 +3,7 @@ import Blog from "@/components/index/blog";
 import Projects from "@/components/index/projects";
 import Join from "@/components/index/join";
 import Hero from "@/components/index/hero";
-import Sponsors from "@/components/index/sponsor";
+import Sponsors from "@/components/index/sponsors";
 import LearnSection from "@/components/index/learn";
 import { client } from "@/libs/microcms";
 import { BasicSettingsType } from "@/types/basics";
