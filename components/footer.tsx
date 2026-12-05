@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="flex flex-col justify-center items-center px-4 gap-16 bg-gradient-to-b from-transparent to-background divide-effect">
       <section className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10 w-full max-w-7xl py-6 border-b border-gray-400">
         <p className="shrink-0 text-sm font-semibold text-gray-600 font-mono">
-          Sponsors
+          Sponsored by
         </p>
         <ul role="list" className="flex flex-wrap justify-center lg:justify-end items-center gap-x-8 gap-y-4 grow">
           {sponsors.map(({ src, alt, href, width, height }) => (
