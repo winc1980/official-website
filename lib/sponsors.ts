@@ -25,14 +25,14 @@ export const sponsors = [
     src: "/sponsors/progate.png",
     alt: "Progate",
     href: "https://progate.com/",
-    width: 280,
-    height: 140,
+    width: 240,
+    height: 88,
   },
   {
     src: "/sponsors/ltr.png",
     alt: "レバテックルーキー",
     href: "https://rookie.levtech.jp/",
-    width: 859,
-    height: 219,
+    width: 939,
+    height: 373,
   },
 ];
