@@ -1,30 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SnsLinks } from "./sns-links";
+import { sponsors } from "@/lib/sponsors";
 
 export default function Footer() {
   return (
     <footer className="flex flex-col justify-center items-center px-4 gap-16 bg-gradient-to-b from-transparent to-background divide-effect">
-      {/* <section className="flex flex-col lg:flex-row justify-around items-center w-full max-w-7xl text-center lg:text-end py-6 border-b border-gray-400">
-        <p className="text-sm font-semibold p-3 text-gray-600 w-[-webkit-fill-available] lg:w-auto font-mono">
-          Affiliated with
+      <section className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10 w-full max-w-7xl py-6 border-b border-gray-400">
+        <p className="shrink-0 text-sm font-semibold text-gray-600 font-mono">
+          Sponsored by
         </p>
-
-        <Image
-          src="/affiliates/gmo-pepabo.svg"
-          width={200}
-          height={31}
-          alt="GMOペパボ株式会社"
-          className="p-0.5"
-        />
-        <Image
-          src="/affiliates/progate.png"
-          width={200}
-          height={31}
-          alt="Progate株式会社"
-          className="p-0.5"
-        />
-      </section> */}
+        <ul role="list" className="flex flex-wrap justify-center lg:justify-end items-center gap-x-8 gap-y-4 grow">
+          {sponsors.map(({ src, alt, href, width, height }) => (
+            <li key={src} className="h-10 w-32">
+              <a href={href} className="block h-full focus-visible:outline-2 focus-visible:outline-offset-4">
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  className="h-full w-full object-contain"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="flex flex-col lg:flex-row gap-8 lg:gap-16 justify-between w-full max-w-7xl lg:py-16 px-4 lg:px-0 lg:pr-3">
         <Link href="/">
           <Image
@@ -57,8 +58,8 @@ export default function Footer() {
       </section>
       <section className="flex justify-between items-center w-full max-w-7xl text-end py-16 border-t border-gray-400">
         <p className="text-left text-sm text-gray-400 px-3 font-mono">
-          Created and developed only by waseda students. <br />
-          No other company, organization, or Waseda University is related.
+          Built and run entirely by students, for students. <br />
+          A non-profit, officially recognized student club of Waseda University.
         </p>
         <p className="text-sm font-semibold p-3 text-gray-600 w-[-webkit-fill-available] lg:w-auto font-mono">
           © 2025 WINC

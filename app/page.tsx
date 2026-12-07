@@ -3,7 +3,7 @@ import Blog from "@/components/index/blog";
 import Projects from "@/components/index/projects";
 import Join from "@/components/index/join";
 import Hero from "@/components/index/hero";
-import Sponsors from "@/components/index/sponsor";
+import Sponsors from "@/components/index/sponsors";
 import LearnSection from "@/components/index/learn";
 import { client } from "@/libs/microcms";
 import { BasicSettingsType } from "@/types/basics";
@@ -63,10 +63,7 @@ export default async function Home() {
             <div className="w-full max-w-7xl">
               <LearnSection description={basicSettings['about_description']} image={basicSettings['about_image']} />
               {/* <Activities basicSettings={basicSettings} /> */}
-              {/**
-               * TODO: 協賛企業が安定したら復活させる
-               * <Sponsors />
-               **/}
+              <Sponsors />
               <Projects />
               {/* 【TODO】Instagramのアカウント設定 */}
               {/* <Instagram /> */}
